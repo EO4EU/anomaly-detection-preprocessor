@@ -1,0 +1,152 @@
+default_context:
+  chart_name: "preprocessor"
+  chart_namespace: "anomaly-detection"
+  chart_version: "0.1.8"
+  need_dep_chart: "no"
+  include_deployment: "yes"
+  include_database: "no"
+  deployment_image_repo: "registry.apps.eo4eu.eu/eo4eu/eo4eu-provision-handler/anomaly-detection/anomaly-detection-preprocessor"
+  deployment_image_tag: "8fd89a43b19f36722ffd6ea89a0c1d41d69caba4"
+  deployment_image_pull_policy: "Always"
+  deployment_vault_secret: "preprocessor-secrets"
+  deployment_image_secret: "preprocessor-registry"
+  deployment_app: "preprocessor"
+  deployment_environment_label: "development"
+  deployment_service_label: "Platform_Orchestrator"
+  deployment_component_label: "anomaly-detection-preprocessor"
+  include_liveness_probe: "no"
+  include_readiness_probe: "no"
+  include_persistent_volume_claim: "no"
+  include_ingress: "no"
+  ingress_probe_enabled: "false"
+  ingress_probe_target_auth_type: "none"
+  ingress_probe_target_path: ""
+  include_configmap: "yes"
+  configmap_name: "preprocessor"
+  configmap_data: 
+    "data": [
+      {
+        config_key: "kafka_internal_bootstrap_servers",
+        config_value: "eo4eu-dev-kafka-cluster-kafka-bootstrap.kafka.svc.wekeo2-eo4eu-dev.local:9093"
+      },
+      {
+        config_key: "bootstrap_servers",
+        config_value: "kafka-external.dev.apps.eo4eu.eu:9093"
+      },
+      {
+        config_key: "kafka_name",
+        config_value: "kafka"
+      },
+      {
+        config_key: "kafka_namespace",
+        config_value: "anomaly-detection"
+      },
+      {
+        config_key: "kafka_bootstrap",
+        config_value: "internal_bootstrap_servers"
+      },
+      {
+        config_key: "s3_name",
+        config_value: "preprocessor-secrets"
+      },
+      {
+        config_key: "s3_namespace",
+        config_value: "anomaly-detection"
+      },
+      {
+        config_key: "s3_bucket",
+        config_value: "anomaly-detection"
+      },
+      {
+        config_key: "s3_dir",
+        config_value: "preprocessor-dev"
+      },
+      {
+        config_key: "kafka_input",
+        config_value: "temp"
+      },
+      {
+        config_key: "kafka_output",
+        config_value: "AD-prepro.output"
+      },
+      {
+        config_key: "component",
+        config_value: "AD-preprocessor"
+      },
+      {
+        config_key: "namespace",
+        config_value: "provision-handler"
+      },
+      {
+        config_key: "name",
+        config_value: "test"
+      },
+      {
+        config_key: "pods",
+        config_value: '["notification-manager", "provision-service"]'
+      },
+      {
+        config_key: "step",
+        config_value: "5m"
+      },
+      {
+        config_key: "minutes",
+        config_value: "15"
+      },
+      {
+        config_key: "date_start",
+        config_value: "2025-11"
+      },
+      {
+        config_key: "date_end",
+        config_value: "2025-11"
+      },
+      {
+        config_key: "interval",
+        config_value: "300"
+      },
+      {
+        config_key: "prometheus",
+        config_value: "http://rancher-monitoring-prometheus.cattle-monitoring-system:9090"
+      }
+    ]
+  include_role: "no"
+  include_role_binding: "no"
+  include_service_account: "no"
+  service_account_name: "default"
+  include_service: "no"
+  include_external_vault_secret: "yes"
+  external_vault_secret_data:
+    "data": [
+      {
+        secret_key: "s3_id",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/anomaly-detection",
+        vault_secret_property: "s3_id"
+      },
+      {
+        secret_key: "s3_key",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/anomaly-detection",
+        vault_secret_property: "s3_key"
+      },
+      {
+        secret_key: "s3_region",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/anomaly-detection",
+        vault_secret_property: "s3_region"
+      },
+      {
+        secret_key: "s3_endpoint",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-provision-handler/anomaly-detection",
+        vault_secret_property: "s3_endpoint"
+      }
+    ]
+  include_external_registry_secret: "yes"
+  external_registry_secret_name: "preprocessor-registry"
+  k8s_registry_secret_name: "preprocessor-registry"
+  external_registry_secret_data:
+    "data": [
+      {
+        secret_key: "dockerconfigjson",
+        vault_secret_key: "eo4eu-cicd/registry_pull_secret/eo4eu-provision-handler/anomaly-detection-preprocessor",
+        vault_secret_property: ".dockerconfigjson"
+      }
+    ]
